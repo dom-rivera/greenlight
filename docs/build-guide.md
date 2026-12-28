@@ -12,6 +12,8 @@ You need Power Automate, Outlook and Teams on your work account, plus a personal
 2. Create a rule: subject includes `[Offer Approval]`, move to **Business Offer Approvals**, stop processing more rules.
 3. Place it above any other rule that could move the same emails.
 
+Use the subject as the **only** condition. A From condition would move the requests but not the approvers' replies, so reply alerts would never post.
+
 **Two address lists**
 
 Each flow starts with two lists, so addresses are changed in one place per flow. Write every address in lowercase.
@@ -21,7 +23,7 @@ Each flow starts with two lists, so addresses are changed in one place per flow.
 | Approvers | Everyone who can approve an offer | Your personal email |
 | Request senders | The Service Portal sender address | Your work email |
 
-The first version lists the Singapore approvers only. Another country starts getting alerts once its approvers are added to both flows.
+The list covers the Singapore and Malaysia approvers. Another country starts getting alerts once its approvers are added to both flows.
 
 **How to enter an expression**
 
@@ -193,7 +195,7 @@ Build the message line by line:
 |---|---|---|
 | 1 | `Business offer reply:` | ⚡ **Outputs** of Decision |
 | 2 | `Approval level:` | fx `length(union(body('Level_recipients'), body('Level_recipients')))` |
-| 3 | `From:` | fx `triggerOutputs()?['body/from']` |
+| 3 | `Approver:` | fx `triggerOutputs()?['body/from']` |
 | 4 | `Offer:` | fx `triggerOutputs()?['body/subject']` |
 | 5 | `Received:` | fx `addHours(triggerOutputs()?['body/receivedDateTime'], 8, 'ddd d MMM yyyy, h:mm tt')` |
 
@@ -230,6 +232,8 @@ In the body of every request, write only `Test request`. Personal email apps oft
 | 6 | Same subject as Test 1, sent as a new email. To: personal and work | Approved | Looks approved, approval level 2 |
 
 In tests 1, 2, 3 and 6, a Reminders stopped message should follow the alert.
+
+If you test by replying to a request that was sent to you, add yourself to CC. Outlook leaves the sender out of Reply all, so the reply would not reach the folder.
 
 Test 4 proves the CC rule. Pass all six before starting Flow 2.
 
@@ -297,7 +301,7 @@ Add **Post message in a chat or channel**. Rename it `Post sent for approval`. U
 |---|---|---|
 | 1 | `Offer sent for business approval` | Nothing |
 | 2 | `Offer:` | fx `triggerOutputs()?['body/subject']` |
-| 3 | `Sent to:` | fx `triggerOutputs()?['body/toRecipients']` |
+| 3 | `Approver:` | fx `triggerOutputs()?['body/toRecipients']` |
 | 4 | `Sent:` | fx `addHours(triggerOutputs()?['body/receivedDateTime'], 8, 'ddd d MMM yyyy, h:mm tt')` |
 | 5 | `One reminder will post after 24 hours if no approver has replied.` | Nothing |
 

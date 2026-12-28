@@ -32,14 +32,14 @@ Every approver reply to a Singapore business offer appears in the team's Teams c
 
 | Order | Item | Status on 28 Dec 2026 |
 |---|---|---|
-| 1 | See an alert in Teams when an approver replies | Built, in live testing |
-| 2 | Ignore original requests, auto-replies and teammates' replies | Built, in live testing |
-| 3 | See "Looks approved" or "Needs review" in the alert | Built, in live testing |
+| 1 | See an alert in Teams when an approver replies | Live, waiting for the first real approval |
+| 2 | Ignore original requests, auto-replies and teammates' replies | Live, waiting for the first real approval |
+| 3 | See "Looks approved" or "Needs review" in the alert | Live, waiting for the first real approval |
 | 4 | Agree on the CC convention and a co-owner | CC agreed, co-owner to do |
 | 5 | Find out why the distribution list misses emails | To do |
-| 6 | See an alert when an offer is sent for approval | Built, in live testing |
-| 7 | Get one reminder when an approver hasn't replied | Built, in live testing |
-| 8 | Add the next country | To do |
+| 6 | See an alert when an offer is sent for approval | Live, waiting for the first real approval |
+| 7 | Get one reminder when an approver hasn't replied | Live, waiting for the first real approval |
+| 8 | Add the next country: Malaysia | Approvers added, waiting for the first request |
 
 ## Definition of Done
 
@@ -50,5 +50,7 @@ Every approver reply to a Singapore business offer appears in the team's Teams c
 ## Sprint 1: 28 December 2026 to 8 January 2027
 
 **Sprint Goal:** The team sees a real Singapore approver's reply in Teams.
+
+**Learned on day 1:** the first end-to-end test showed that the Outlook rule moved requests but not replies. It was fixed the same day.
 
 Results, Sprint Review feedback and the improvement chosen in the Retrospective will be added at the end of the Sprint.

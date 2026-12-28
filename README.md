@@ -5,14 +5,14 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Level-Intermediate-F2A900?style=for-the-badge" alt="Level: Intermediate">
   <img src="https://img.shields.io/badge/Power%20Automate-Cloud%20flows-0066FF?style=for-the-badge&logo=powerautomate&logoColor=white" alt="Power Automate cloud flows">
-  <img src="https://img.shields.io/badge/Status-Live%20testing-F2A900?style=for-the-badge" alt="Status: Live testing">
+  <img src="https://img.shields.io/badge/Status-Live-2EA44F?style=for-the-badge" alt="Status: Live">
 </p>
 
 **Real-time Teams alerts for business offer approvals, built with Power Automate and managed with Scrum principles.**
 
 Greenlight watches the team's approval emails in Outlook. It tells a Microsoft Teams group chat when an offer is sent for approval, when an approver replies, and when nobody has replied after 24 hours.
 
-> Built for an HR offers team that sends business offer approvals from a ServiceNow-based portal (called the Service Portal here). It starts with Singapore and is designed to cover more countries.
+> Built for an HR offers team that sends business offer approvals from a ServiceNow-based portal (called the Service Portal here). It covers Singapore and Malaysia, and is designed to take on more countries.
 
 ---
 
@@ -59,7 +59,7 @@ Example alert:
 ```
 Business offer reply: Looks approved
 Approval level: 1
-From: approver.a@company.com
+Approver: approver.a@company.com
 Offer: Re: [Offer Approval] Candidate - Job title
 Received: Thu 24 Dec 2026, 1:24 PM
 ```
@@ -89,13 +89,16 @@ Received: Thu 24 Dec 2026, 1:24 PM
 | Problem | Fix |
 |---|---|
 | A real approver wrote "Pls go ahead", which the first design would have labelled Needs review | The label now also recognises "go ahead" and "proceed" |
+| In testing, requests posted but replies never did. The Outlook rule had a From condition, so it moved only the portal's emails | The rule now uses the subject as its only condition, so replies are moved too |
 | Approvers in CC would have triggered alerts and stopped reminders | Both flows check who was on the request's To line |
 | Sending the same request again would have raised the approval level | The level counts different recipients, not emails |
 | Addresses were repeated in several expressions | Each flow keeps them in two lists at the top |
 
 ## Status
 
-Both flows are built, switched on and in **live testing** since 28 December 2026. Results will be added here once real approvals have gone through.
+**Live since 28 December 2026.** An end-to-end test from the real portal passed that day: the sent message, the reply alert and the "reminders stopped" message each posted within about two minutes.
+
+Still to be confirmed on live cases: the 24-hour reminder and the rule that ignores approvers in CC. Results from real approvals will be added here.
 
 ## Tech stack
 

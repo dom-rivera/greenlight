@@ -45,7 +45,7 @@ When the request is sent (Flow 2):
 ```
 Offer sent for business approval
 Offer: [Offer Approval] Candidate - Job title
-Sent to: approver.a@company.com; approver.b@company.com
+Approver: approver.a@company.com; approver.b@company.com
 Sent: Wed 23 Dec 2026, 6:15 PM
 One reminder will post after 24 hours if no approver has replied.
 ```
@@ -55,7 +55,7 @@ When an approver replies (Flow 1):
 ```
 Business offer reply: Looks approved
 Approval level: 1
-From: approver.a@company.com
+Approver: approver.a@company.com
 Offer: Re: [Offer Approval] Candidate - Job title
 Received: Thu 24 Dec 2026, 1:24 PM
 ```
