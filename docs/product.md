@@ -30,16 +30,39 @@ Every approver reply to a Singapore business offer appears in the team's Teams c
 
 ## Product Backlog
 
-| Order | Item | Status on 28 Dec 2026 |
+Ordered with MoSCoW: **Must**, **Should**, **Could**, and **Won't, for now**.
+
+| Order | Item | Priority | Why | Status on 1 Jan 2027 |
+|---|---|---|---|---|
+| 1 | Alert when an approver replies | **Must** | Solves the problem that started this | Live, waiting for the first real approval |
+| 2 | Ignore anything that isn't a decision | **Must** | Too many alerts and people stop reading them | Live, waiting for the first real approval |
+| 3 | CC the flow owner by name | **Must** | Without it, Greenlight sees nothing | Agreed with the team |
+| 4 | Alert when an offer is sent | **Should** | Proves Greenlight saw the request | Live, waiting for the first real approval |
+| 5 | "Looks approved" or "Needs review" label | **Should** | Saves time, but the email still has the answer | Live, waiting for the first real approval |
+| 6 | Add a co-owner | **Should** | The flows depend on one person | To do |
+| 7 | Find out why the distribution list misses emails | **Should** | It is the underlying problem, and could affect other emails | To do |
+| 8 | Add Malaysia | **Should** | Same need, small effort | Approvers added, waiting for the first request |
+| 9 | One reminder after 24 hours | **Could** | Approvers usually reply sooner | Live, still to be tested |
+| 10 | Use a shared mailbox | **Could** | Removes the dependence on one person's mailbox | Not started |
+| 11 | Show the country, skip weekends | **Could** | Wait for the team to ask | Not started |
+| 12 | "All levels approved" message | **Won't, for now** | The number of levels isn't known in advance | Not planned |
+
+## Roadmap
+
+| Now (Sprint 1) | Next | Later |
 |---|---|---|
-| 1 | See an alert in Teams when an approver replies | Live, waiting for the first real approval |
-| 2 | Ignore original requests, auto-replies and teammates' replies | Live, waiting for the first real approval |
-| 3 | See "Looks approved" or "Needs review" in the alert | Live, waiting for the first real approval |
-| 4 | Agree on the CC convention and a co-owner | CC agreed, co-owner to do |
-| 5 | Find out why the distribution list misses emails | To do |
-| 6 | See an alert when an offer is sent for approval | Live, waiting for the first real approval |
-| 7 | Get one reminder when an approver hasn't replied | Live, waiting for the first real approval |
-| 8 | Add the next country: Malaysia | Approvers added, waiting for the first request |
+| Prove the alerts with a real approval | Find out why the distribution list misses emails | Use a shared mailbox |
+| Test "Needs review", the CC rule and the reminder | Confirm Malaysia with its first request | Show the country and skip weekends, if the team asks |
+| Add a co-owner | Act on Sprint Review feedback | Revisit the "All levels approved" message |
+
+## Stakeholder map
+
+| Stakeholder | Interest | Influence | Engagement |
+|---|---|---|---|
+| Offers team | High | High | Told about testing and go-live, and agreed to the CC rule |
+| Recruiters | High | Medium | One raised the missed approval. Next: a written update that asks for feedback |
+| Approvers | Low | High | No change to how they reply, by design |
+| IT and portal admins | Low | Medium | Not contacted yet. Needed for the distribution list issue |
 
 ## Definition of Done
 
